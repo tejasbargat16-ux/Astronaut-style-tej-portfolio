@@ -1,0 +1,45 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v6
+      - name: Prepare and check site files
+        run: |
+          mkdir _site
+          cp index.html style.css app.js _site/
+          cp -R assets _site/
+          cd _site
+          for file in index.html style.css app.js assets/{astronaut.png,tejas.png,tb.svg,anton.woff2,manrope.woff2}; do
+            test -s "$file" || { echo "Missing or empty file: $file"; exit 1; }
+          done
+          node --check app.js
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
