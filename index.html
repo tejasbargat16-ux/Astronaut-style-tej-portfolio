@@ -8,7 +8,9 @@
 <title>Tejas Rajesh Bargat | ECE Portfolio</title>
 <link rel="icon" href="assets/tb.svg">
 <link rel="preload" href="assets/astronaut.png" as="image">
-<link rel="stylesheet" href="style.css">
+<!-- A missing or cached pre-loader stylesheet must not put the loader in the page flow. -->
+<style>.loader { display:none }</style>
+<link rel="stylesheet" href="style.css?v=ff3d4bf0">
 <script>
   // Opt in before first paint. A missing or slow app.js must never trap visitors.
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -16,7 +18,7 @@
     setTimeout(() => document.documentElement.classList.remove('loading'), 3500);
   }
 </script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=c4d06807"></script>
 </head>
 <body>
 <div class="loader" role="status">
