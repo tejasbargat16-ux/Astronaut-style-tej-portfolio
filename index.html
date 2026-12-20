@@ -9,9 +9,24 @@
 <link rel="icon" href="assets/tb.svg">
 <link rel="preload" href="assets/astronaut.png" as="image">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Opt in before first paint. A missing or slow app.js must never trap visitors.
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    document.documentElement.classList.add('loading');
+    setTimeout(() => document.documentElement.classList.remove('loading'), 3500);
+  }
+</script>
 <script defer src="app.js"></script>
 </head>
 <body>
+<div class="loader" role="status">
+  <div class="loader-graphic" aria-hidden="true">
+    <div class="orbit"><div class="satellite"></div></div>
+    <div class="planet"><img src="assets/tb.svg" alt="" width="80" height="42"></div>
+    <div class="orbit orbit-front"><div class="satellite"></div></div>
+  </div>
+  <div class="loader-text">Loading portfolio</div>
+</div>
 <a class="skip" href="#home">Skip to content</a>
 <header><div class="wrap bar">
 <a href="#home" aria-label="Tejas Bargat home"><img width="54" height="30" src="assets/tb.svg" alt=""></a>

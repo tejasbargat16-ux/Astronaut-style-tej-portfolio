@@ -1,3 +1,20 @@
+// Release the hero as soon as its image and type are ready after the opening beat.
+const root = document.documentElement;
+if (root.classList.contains('loading')) {
+  const finish = () => root.classList.remove('loading');
+  const photo = document.querySelector('.camera img');
+  Promise.allSettled([
+    new Promise(resolve => setTimeout(resolve, 750)),
+    photo.decode(),
+    document.fonts.load('1em Anton'),
+    document.fonts.load('500 1em Manrope')
+  ]).then(finish);
+  document.addEventListener('keydown', finish, { once: true });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) finish();
+  });
+}
+
 const menu = document.querySelector('nav');
 const toggle = document.querySelector('button');
 const mobile = matchMedia('(max-width: 800px)');

@@ -197,3 +197,58 @@ footer.wrap,footer a{font-size:12px}
 @media (prefers-reduced-motion:reduce) {
   :root { scroll-behavior:auto }
 }
+
+/* The front half of the orbit crosses the planet, the back half passes behind it. */
+.loader { display:none }
+@keyframes orbit-lap { to { transform:rotate(1turn) } }
+@keyframes beacon {
+  from { transform:translate(-50%,-50%) rotate(0turn) scaleY(2.9) }
+  to { transform:translate(-50%,-50%) rotate(-1turn) scaleY(2.9) }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .loader {
+    position:fixed; inset:0; z-index:10; display:grid; place-content:center;
+    justify-items:center; gap:clamp(12px,3vh,28px);
+    background:radial-gradient(ellipse at 50% 46%,#222326 0%,#0d0d0f 42%,#050506 80%);
+    visibility:hidden; opacity:0; pointer-events:none;
+    transition:opacity .38s ease-out,visibility 0s .38s;
+  }
+  .loading .loader { opacity:1; visibility:visible; pointer-events:auto; transition:none }
+  .loading #home :is(.camera,.glint,h1,.focus,.intro p,.primary,.rail,.base) {
+    animation-play-state:paused;
+  }
+  .loader-graphic {
+    position:relative; width:min(78vw,95vh,346px); aspect-ratio:1.65;
+    display:grid; place-items:center;
+  }
+  .loader-graphic::before {
+    content:""; position:absolute; width:2px; height:2px; border-radius:50%;
+    box-shadow:-31vw 12vh #fff6, 19vw -23vh #fff5, 35vw 18vh #fff7,
+      -28vw -28vh #fff9, 33vw -13vh #fff4, -9vw 30vh #fff4, 12vw 22vh #fff6,
+      -18vw -17vh #fffa, 7vw -33vh #fff4, -37vw -7vh #fff4, 25vw 33vh #fff3;
+  }
+  .planet {
+    position:relative; display:grid; place-items:center; width:49%; aspect-ratio:1;
+    border-radius:50%; background:radial-gradient(circle at 30% 17%,#494a4d,#18191b 42%,#040405 75%);
+    box-shadow:inset 1px 2px 2px #fff9,inset 2px 5px 14px #ffffff21,
+      inset -2px -2px 4px #dfff272e,0 8px 45px #050506;
+  }
+  .planet img { width:51%; height:auto; filter:drop-shadow(0 0 12px #e5ff2430) }
+  .orbit {
+    position:absolute; width:100%; aspect-ratio:1; transform:rotate(-21deg) scaleY(.345);
+    border-radius:50%; box-shadow:inset 0 0 0 2px #e6e7ed50;
+  }
+  .orbit-front { clip-path:inset(50% -12% -12%) }
+  .satellite { position:absolute; inset:0; border-radius:50%; animation:orbit-lap 1.35s linear 3 }
+  .satellite::before {
+    content:""; position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(transparent 66%,var(--lime));
+    mask:radial-gradient(closest-side,transparent calc(100% - 4px),black calc(100% - 3px));
+  }
+  .satellite::after {
+    content:""; position:absolute; top:0; left:50%; width:9px; aspect-ratio:1;
+    border-radius:50%; background:#fcffcf; animation:beacon 1.35s linear 3;
+    box-shadow:0 0 6px 2px var(--lime),0 0 20px 4px #e5ff2499;
+  }
+  .loader-text { color:#e1e1e4; font-size:14px; font-weight:600; letter-spacing:.09em }
+}
