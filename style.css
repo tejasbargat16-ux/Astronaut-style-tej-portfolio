@@ -1,30 +1,29 @@
 @font-face{font-family:Anton;src:url(assets/anton.woff2);font-display:swap}
 @font-face{font-family:Manrope;src:url(assets/manrope.woff2);font-weight:200 800;font-display:swap}
 :root{
-  --lime:#e5ff24; --line:#e4efff35;
-  --smoke:#181e28; --panel:#11151d; --control:#303844;
-  --sheen:linear-gradient(145deg,#f5fbff29,transparent 38%,#b5d5ff05 66%,#ffffff13);
+  --lime:#e5ff24; --line:#ffffff35;
+  --smoke:#161616; --panel:#090909; --control:#292929;
+  --sheen:linear-gradient(145deg,#ffffff29,transparent 38%,#ffffff04 66%,#ffffff13);
   --rim:inset 0 1px 1px #ffffff6b,inset 1px 0 1px #ffffff30,
-    inset -1px -1px 1px #cfe6ff42,inset 0 0 14px #d2edff0d;
+    inset -1px -1px 1px #ffffff42,inset 0 0 14px #ffffff0d;
   --bubble:inset 0 1px 1px #fff9,inset 0 -1px 1px #ffffff54,
     inset 0 0 9px #ffffff21,0 5px 14px #0003;
   --glass-blur:blur(22px) saturate(155%);
   color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:110px
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  :root{--smoke:rgba(13,18,26,.65);--panel:rgba(7,11,18,.72);--control:rgba(148,174,207,.14)}
+  :root{--smoke:rgba(5,5,5,.72);--panel:rgba(0,0,0,.81);--control:rgba(255,255,255,.10)}
 }
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
-body{background:#0a0e16;color:#fafafa;font:500 16px/1.65 Manrope,sans-serif;padding:22px 0 0}
+body{background:#000;color:#fafafa;font:500 16px/1.65 Manrope,sans-serif;padding:22px 0 0}
 body:before{
-  content:"";position:fixed;inset:-4%;z-index:-1;
+  content:"";position:fixed;inset:-6%;z-index:-1;
   background:
-    radial-gradient(ellipse 36% 41% at 10% 16%,#c4d7ea88,transparent),
-    radial-gradient(ellipse 21% 35% at 95% 75%,#adccf380,transparent),
-    radial-gradient(ellipse 23% 26% at 7% 92%,#dfff4138,transparent),
-    linear-gradient(122deg,#080c11 6%,#415469 17%,#0e141e 31%,#17202b 51%,#8297ac 62%,#323f53 68%,#0c1119 81%);
-  filter:blur(18px)
+    radial-gradient(ellipse at 10% 20%,#ffffff47,transparent 12%),
+    radial-gradient(ellipse at 95% 70%,#ffffff38,transparent 18%),
+    repeating-linear-gradient(125deg,#000 0%,#131313 12%,#454545 19%,#090909 30%,#000 40%);
+  filter:blur(32px)
 }
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
@@ -71,15 +70,12 @@ button{display:none}
 main,footer{width:min(94%,1500px);margin:auto}
 section{border-radius:clamp(32px,4vw,72px);margin-bottom:24px;overflow:hidden}
 section:where(:not(#home)),footer.wrap{
-  background:linear-gradient(120deg,#e5f1ff0f,transparent 45%,#adcaff09),var(--panel)
+  background:linear-gradient(130deg,#ffffff16,transparent 62%),var(--panel)
 }
 #home{position:relative;height:clamp(max(620px,min(48vw,766px)),min(58vw,84svh),900px);display:flex;align-items:center;background:none;border:0;box-shadow:none}
 .scene{position:absolute;inset:0;clip-path:url(#cut);background:black;border-radius:inherit;overflow:hidden;container-type:size;--x:0%;--y:17%}
 .scene::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--rim);
-  background:radial-gradient(ellipse 66% 87% at 113% 125%,
-    #030508 55%,#1b293d 88%,#698aaa 98%,#dceeff 99%,#8eafd698 99.5%,#506ea35e 101%,transparent 114%),
-    radial-gradient(ellipse at 97% 0%,#749ac349,transparent 44%)
+  content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--rim)
 }
 .camera{width:100%;height:100%}
 .camera img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--x) var(--y)}
@@ -94,7 +90,7 @@ section:where(:not(#home)),footer.wrap{
   position:relative;width:47%;margin-left:49.5%;padding:clamp(28px,3vw,48px) 2.9%;
   border-radius:clamp(30px,3.1vw,52px);
   background:radial-gradient(ellipse at 2% 0%,#ffffff20,transparent 52%),
-    linear-gradient(128deg,#ebf6ff13,transparent 50%,#adc9fe1c),var(--smoke)
+    linear-gradient(128deg,#ffffff0e,transparent 50%,#ffffff0e),var(--smoke)
 }
 /* Specular highlights only along the polished edge, away from the copy. */
 @supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
@@ -128,10 +124,10 @@ h3{font-size:clamp(22px,2vw,32px);line-height:1.3;letter-spacing:-.04em}
 .project span,footer a{gap:8px;font-size:14px}
 .project p,.skills p{font-size:16px;margin-top:10px}
 .tags{margin-top:16px;gap:9px;flex-wrap:wrap}
-small{padding:4px 12px;background:#c3d7f211;border:1px solid #e4f0ff29;border-radius:22px}
+small{padding:4px 12px;background:#ffffff0f;border:1px solid #ffffff29;border-radius:22px}
 .skills{display:grid;grid-template-columns:1fr 1fr;gap:40px 9%}
 .skills div{border-top:1px solid var(--line);padding-top:24px}
-#contact{background:linear-gradient(90deg,#0c111beb 51%,#090c12 53%,transparent 80%),url(assets/astronaut.png) left calc(50% + min(48vw,765px)) top 30% /100% auto no-repeat,var(--panel)}
+#contact{background:linear-gradient(90deg,#000 53%,transparent 80%),url(assets/astronaut.png) left calc(50% + min(48vw,765px)) top 30% /100% auto no-repeat,#000}
 #contact p{max-width:50%}
 .actions{gap:16px;margin-top:30px}
 footer.wrap{padding:20px 5%;font-size:14px;border-radius:50px 50px 0 0}
@@ -155,9 +151,8 @@ nav.open{visibility:visible;opacity:1;pointer-events:auto}
 button path{transform-origin:center;transform-box:fill-box}
 button[aria-expanded=true] path:first-child{transform:translateY(5px) rotate(45deg)}
 button[aria-expanded=true] path:last-child{transform:translateY(-5px) rotate(-45deg)}
-#home{display:block;background:linear-gradient(150deg,#010203 49%,#243448 90%,#10131b);height:auto;padding:clamp(270px,77vw,432px) 3% 18px;border:1px solid #ffffff60}
+#home{display:block;background:#000;height:auto;padding:clamp(270px,77vw,432px) 3% 18px;border:1px solid #ffffff60}
 .scene{height:clamp(360px,115vw,620px);--x:15%;--y:0%;clip-path:none;mask-image:linear-gradient(black 74%,transparent)}
-.scene::after{background:none}
 .label{height:30px;width:48%;left:26%;top:10px;letter-spacing:.42em;font-size:10px}
 .lights{width:9px;height:9px;top:21px;right:6%;box-shadow:-15px 0 #aaa,-30px 0 var(--lime)}
 .intro{width:auto;margin:0;padding:clamp(20px,5.2vw,38px);border-radius:26px}
@@ -274,8 +269,8 @@ footer.wrap,footer a{font-size:12px}
   :root { scroll-behavior:auto }
 }
 @media (prefers-reduced-transparency:reduce), (prefers-contrast:more) {
-  :root{--smoke:#101621;--panel:#0c1017;--control:#252f3d;--glass-blur:none;--sheen:linear-gradient(transparent,transparent)}
-  nav.open{background:#101621}
+  :root{--smoke:#111;--panel:#000;--control:#282828;--glass-blur:none;--sheen:linear-gradient(transparent,transparent)}
+  nav.open{background:#111}
   body:before{display:none}
 }
 
