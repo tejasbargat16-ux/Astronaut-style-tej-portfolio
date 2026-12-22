@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:3px solid var(--lime);outline-offset:4px}
 .skip{position:fixed;top:-120px;background:black;padding:12px;z-index:6}
 .skip:focus{top:0}
-header{position:sticky;top:14px;z-index:4;width:min(880px,88%);margin:0 auto 20px}
+header{position:sticky;top:14px;z-index:4;width:min(966px,94%);margin:0 auto 20px}
 .bar,nav,.actions,.btn,.location,footer,footer a,.project span,.tags,.rail,.rail a,.base,.base a,.label{display:flex;align-items:center}
 .bar::before,.rail,.label,.base a,.intro,section:where(:not(#home)),footer.wrap{
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
@@ -57,7 +57,7 @@ nav a:after{
 }
 nav a[aria-current]:after{transform:scale(1);opacity:1}
 nav a:not([aria-current]):hover:after{opacity:.22;transform:scale(.96)}
-button{display:none}
+button{font:inherit;color:inherit;cursor:pointer} .bar button{display:none}
 .btn{gap:14px;padding:0 25px;height:54px;justify-content:center}
 .outline{height:41px;padding:0 16px;font-size:13px;gap:8px}
 .outline svg{width:16px}
@@ -143,14 +143,14 @@ header{width:92%;margin-bottom:13px;top:8px}
 .bar{height:58px;padding:0 16px;gap:10px}
 .bar img{width:40px}
 .outline{margin-left:auto;height:35px;padding:0 13px;font-size:12px}
-button{display:grid;place-items:center;order:3;background:none;color:white;border:0;width:38px;height:42px;cursor:pointer}
+.bar button{display:grid;place-items:center;order:3;background:none;color:white;border:0;width:38px;height:42px;cursor:pointer}
 nav{visibility:hidden;opacity:0;pointer-events:none;flex-direction:column;position:absolute;top:110%;left:0;background:var(--sheen),var(--panel);border-radius:26px;border:1px solid var(--line);padding:12px;width:100%;gap:4px;align-items:stretch;box-shadow:var(--rim),0 15px 30px #0009;
   -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
 nav a{padding:11px 20px}
 nav.open{visibility:visible;opacity:1;pointer-events:auto}
-button path{transform-origin:center;transform-box:fill-box}
-button[aria-expanded=true] path:first-child{transform:translateY(5px) rotate(45deg)}
-button[aria-expanded=true] path:last-child{transform:translateY(-5px) rotate(-45deg)}
+.bar button path{transform-origin:center;transform-box:fill-box}
+.bar button[aria-expanded=true] path:first-child{transform:translateY(5px) rotate(45deg)}
+.bar button[aria-expanded=true] path:last-child{transform:translateY(-5px) rotate(-45deg)}
 #home{display:block;background:#000;height:auto;padding:clamp(270px,77vw,432px) 3% 18px;border:1px solid #ffffff60}
 .scene{height:clamp(360px,115vw,620px);--x:15%;--y:0%;clip-path:none;mask-image:linear-gradient(black 74%,transparent)}
 .label{height:30px;width:48%;left:26%;top:10px;letter-spacing:.42em;font-size:10px}
@@ -215,8 +215,8 @@ footer.wrap,footer a{font-size:12px}
   h1 { animation:title-in .74s .1s var(--ease) backwards }
   .intro .focus { animation:resolve .55s .29s var(--ease) backwards }
   .intro p { animation:resolve .55s .38s var(--ease) backwards }
-  .intro .primary { animation:resolve .55s .47s var(--ease) backwards }
-  .intro .primary:focus-visible,.rail:focus-within,.base:focus-within { opacity:1 !important;translate:none !important }
+  .hero-actions { animation:resolve .55s .47s var(--ease) backwards }
+  .hero-actions:focus-within,.rail:focus-within,.base:focus-within { opacity:1 !important;translate:none !important }
   .rail,.base { animation:resolve .6s .33s var(--ease) backwards }
 
   /* The frame stays still. Only the photo moves as the hero leaves the viewport. */
@@ -242,7 +242,7 @@ footer.wrap,footer a{font-size:12px}
     }
     .primary:hover::before{transform:translateX(100%);transition:transform .65s var(--ease)}
   }
-  .intro .btn:is(:hover,:focus-visible) svg { transform:translateX(5px) }
+  .intro .primary:is(:hover,:focus-visible) svg { transform:translateX(5px) }
   .base a:is(:hover,:focus-visible) svg { transform:translateY(3px) }
   footer a:is(:hover,:focus-visible) svg { transform:translateY(-3px) }
   .rail a:is(:hover,:focus-visible) svg { transform:scale(1.13) }
@@ -290,7 +290,7 @@ footer.wrap,footer a{font-size:12px}
     transition:opacity .38s ease-out,visibility 0s .38s;
   }
   .loading .loader { opacity:1; visibility:visible; pointer-events:auto; transition:none }
-  .loading #home :is(.camera,.glint,h1,.focus,.intro p,.primary,.rail,.base) {
+  .loading #home :is(.camera,.glint,h1,.focus,.intro p,.hero-actions,.rail,.base) {
     animation-play-state:paused;
   }
   .loader-graphic {
@@ -327,4 +327,143 @@ footer.wrap,footer a{font-size:12px}
     box-shadow:0 0 6px 2px var(--lime),0 0 20px 4px #e5ff2499;
   }
   .loader-text { color:#e1e1e4; font-size:14px; font-weight:600; letter-spacing:.09em }
+}
+
+/* Orbit entry point and chat */
+[hidden]{display:none!important}
+.hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ask{gap:9px;padding-inline:20px}
+.ask svg{color:var(--lime)}
+nav a{white-space:nowrap}
+#chat{
+  background:radial-gradient(ellipse 38% 56% at 24% 43%,#dfff2510,transparent),
+    linear-gradient(125deg,#ffffff0e,transparent 48%),var(--panel);
+  scroll-margin-top:0
+}
+#chat .chat-layout{
+  display:grid;align-items:center;grid-template-columns:38% minmax(0,1fr);gap:6%;
+  padding-block:clamp(40px,5vw,80px)
+}
+.orbit-art{text-align:center}
+.orbit-art canvas{display:block;width:100%;height:auto;filter:drop-shadow(0 0 15px #e5ff2424)}
+.orbit-art h2{margin:6px 0 0}
+.orbit-art p{margin:8px 0 0;font-size:16px}
+.conversation{
+  position:relative;isolation:isolate;min-width:0;padding:0 24px 17px;
+  border:1px solid var(--line);border-radius:32px;
+  background:var(--sheen),var(--smoke);box-shadow:var(--rim),0 20px 60px #0006;
+  -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)
+}
+.chat-bar,.chat-bar strong,#clear-chat,#ask,.prompts,.sources{display:flex;align-items:center}
+.chat-bar{justify-content:space-between;padding:17px 0;border-bottom:1px solid var(--line)}
+.chat-bar strong{gap:10px;font-size:18px}
+.chat-bar strong::before{
+  content:"";width:8px;aspect-ratio:1;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #e5ff2485
+}
+#chat button{border:0;background:none;line-height:1.35;font-size:14px}
+#clear-chat{padding:8px 0;gap:7px}
+#chat button:disabled{opacity:.55;cursor:default}
+.thread{
+  height:clamp(235px,30svh,325px);overflow:auto;position:relative;
+  padding:17px 6px 12px 0;scrollbar-color:#737373 transparent;scrollbar-width:thin
+}
+.message{
+  padding:13px 17px;max-width:91%;width:fit-content;color:#f4f4f5;
+  font-size:15px;line-height:1.6;border-radius:19px 19px 19px 5px;
+  background:#ffffff0e;border:1px solid #ffffff18;overflow-wrap:anywhere
+}
+.message+.message{margin-top:12px}
+.visitor{margin-left:auto;border-radius:19px 19px 5px 19px;background:#dfff2514;color:#f2ff92;border-color:#dfff252b}
+.sources{gap:6px 16px;flex-wrap:wrap;margin-top:9px}
+.sources a{font-size:14px;color:var(--lime);text-decoration:underline;text-underline-offset:3px}
+.prompts{gap:7px;flex-wrap:wrap;margin:6px 0 14px}
+#chat .prompts button{
+  color:#e9e9ec;padding:8px 12px;border:1px solid #ffffff36;
+  background:#ffffff08;border-radius:30px;font-size:13px;font-weight:600
+}
+.welcome .thread{height:auto;overflow:visible}
+.welcome .prompts{display:grid;gap:9px;margin:0 0 22px}
+#chat.welcome .prompts button{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  text-align:left;font-size:14px;padding:12px 16px;border-radius:15px;
+  background:linear-gradient(95deg,#ffffff08,#ffffff02)
+}
+.welcome .prompts button::after{content:"↗";color:var(--lime);font-size:17px}
+#chat .prompts button:is(:hover,:focus-visible),#clear-chat:enabled:hover{border-color:var(--lime);color:var(--lime)}
+#ask{
+  background:#0009;border:1px solid #ffffff4d;border-radius:30px;
+  gap:8px;padding:6px 7px 6px 18px;box-shadow:inset 0 2px 10px #0008
+}
+#ask:focus-within{border-color:var(--lime)}
+#ask input{min-width:0;flex:1;border:0;color:white;outline:none;background:transparent;font:inherit;font-size:16px}
+#ask input::placeholder{color:#acacb1}
+#chat #ask button{
+  display:grid;place-items:center;width:42px;height:42px;
+  border-radius:50%;color:#121212;background:var(--lime);box-shadow:var(--bubble)
+}
+#chat .privacy{margin:11px auto 0;text-align:center;font-size:12px;color:#babcbe;line-height:1.5}
+@media(min-width:801px) and (max-width:1000px){
+  nav{gap:2px}
+  nav a{padding:10px 8px;font-size:13px}
+  .hero-actions{gap:9px}
+  .hero-actions .btn{font-size:12px;gap:7px;padding:0 13px;height:47px}
+  .hero-actions svg{width:19px}
+  #chat .chat-layout{grid-template-columns:31% minmax(0,1fr);gap:5%;width:90%}
+}
+@media(max-width:800px){
+  nav{max-height:calc(100svh - 100px);overflow:auto}
+  #chat .chat-layout{grid-template-columns:minmax(0,1fr);gap:22px;width:92%;padding-block:24px}
+  .orbit-art{display:grid;grid-template-columns:auto auto;align-items:center;text-align:left;justify-content:center;column-gap:6px}
+  .orbit-art canvas{width:clamp(97px,29vw,145px);grid-row:span 2}
+  .orbit-art h2{font-size:clamp(30px,8vw,44px);align-self:end;margin:0}
+  .orbit-art p{margin:0;font-size:13px;align-self:start}
+  .conversation{border-radius:23px;padding:0 13px 14px}
+  .chat-bar{padding:12px 3px}
+  .thread{height:clamp(210px,33svh,320px)}
+  .message{font-size:14px;max-width:96%;padding:10px 13px}
+  #chat .prompts button{padding:7px 10px;font-size:12px}
+  .hero-actions{gap:9px}
+  .hero-actions .btn:not(.outline){font-size:12px;gap:6px;padding:0 13px}
+  .hero-actions svg{width:19px}
+}
+@media(max-width:365px){
+  .hero-actions .btn:not(.outline){font-size:11px;padding:0 10px}
+  .hero-actions .primary svg{display:none}
+  .orbit-art p{font-size:12px}
+  #ask input{font-size:16px}
+  #chat #ask button{width:38px;height:38px}
+}
+@keyframes orbit-reply{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  .message.guide,.visitor{animation:orbit-reply .3s var(--ease) backwards;transform-origin:left bottom}
+  .message.guide{animation-delay:90ms}
+  .visitor{transform-origin:right bottom}
+  .ask:is(:hover,:focus-visible) svg{transform:rotate(30deg)}
+  #chat button,#ask{transition:border-color .24s,opacity .18s,color .24s,transform .3s var(--ease)}
+  #chat button:active:enabled{transform:scale(.96)}
+  .project .symbol{transition:transform .48s var(--ease),border-color .4s}
+  .project:is(:hover,:focus-visible) .symbol{transform:rotate(-7deg) scale(1.08)}
+}
+.trajectory{position:absolute;width:49%;right:6%;top:0;pointer-events:none}
+.flight{stroke-dasharray:.045 1;stroke-dashoffset:.045;opacity:0;filter:drop-shadow(0 0 4px #e5ff24)}
+@keyframes launch{
+  0%{stroke-dashoffset:.045;opacity:0}
+  20%,68%{opacity:1}
+  100%{stroke-dashoffset:-1;opacity:0}
+}
+@media(min-width:801px) and (prefers-reduced-motion:no-preference){
+  .flight{animation:launch 1.65s .35s cubic-bezier(.28,.5,.44,1) both}
+  .loading .flight{animation-play-state:paused}
+}
+@media(max-width:800px){
+  .trajectory{display:none}
+  #chat.welcome .prompts button{font-size:13px;padding:9px 13px}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) and (prefers-reduced-transparency:no-preference){
+  :is(.intro,.project,.conversation)::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(260px circle at var(--light-x,50%) var(--light-y,50%),#f5ffcd12,transparent);
+    opacity:0;transition:opacity .38s
+  }
+  :is(.intro,.project,.conversation):hover::after{opacity:1}
 }

@@ -30,13 +30,14 @@ jobs:
       - name: Prepare and check site files
         run: |
           mkdir _site
-          cp index.html style.css app.js _site/
+          cp index.html style.css app.js orbit.js _site/
           cp -R assets _site/
           cd _site
-          for file in index.html style.css app.js assets/{astronaut.png,tejas.png,tb.svg,anton.woff2,manrope.woff2}; do
+          for file in index.html style.css app.js orbit.js assets/{astronaut.png,tejas.png,tb.svg,anton.woff2,manrope.woff2}; do
             test -s "$file" || { echo "Missing or empty file: $file"; exit 1; }
           done
           node --check app.js
+          node --check orbit.js
       - uses: actions/upload-pages-artifact@v5
         with:
           # A rerun can still see the previous attempt's artifact.

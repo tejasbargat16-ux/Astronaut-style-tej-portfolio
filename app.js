@@ -16,7 +16,7 @@ if (root.classList.contains('loading')) {
 }
 
 const menu = document.querySelector('nav');
-const toggle = document.querySelector('button');
+const toggle = document.querySelector('button[aria-controls="nav"]');
 const mobile = matchMedia('(max-width: 800px)');
 function setMenu(open) {
   menu.classList.toggle('open', open);
@@ -47,7 +47,7 @@ function highlight() {
   const target = bottom && sections.find(section => '#' + section.id === location.hash);
   const active = bottom
     ? (target && target.getBoundingClientRect().top >= 109 ? target : sections.at(-1))
-    : sections.findLast(section => section.getBoundingClientRect().top <= Math.max(116, innerHeight * .32));
+    : sections.findLast(section => !section.hidden && section.getBoundingClientRect().top <= Math.max(116, innerHeight * .32));
   if (active === current) return;
   current = active;
   links.forEach(link => {
@@ -60,3 +60,18 @@ window.addEventListener('resize', highlight);
 highlight();
 
 window.addEventListener('hashchange', highlight);
+
+// Position a soft reflection on the glass without running an idle animation.
+const trackLight = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+for (const surface of document.querySelectorAll('.intro, .project, .conversation')) {
+  let pending;
+  surface.addEventListener('pointermove', event => {
+    if (!trackLight.matches) return;
+    cancelAnimationFrame(pending);
+    pending = requestAnimationFrame(() => {
+      const box = surface.getBoundingClientRect();
+      surface.style.setProperty('--light-x', (event.clientX - box.left) + 'px');
+      surface.style.setProperty('--light-y', (event.clientY - box.top) + 'px');
+    });
+  });
+}

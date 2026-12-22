@@ -10,7 +10,7 @@
 <link rel="preload" href="assets/astronaut.png" as="image">
 <!-- A missing or cached pre-loader stylesheet must not put the loader in the page flow. -->
 <style>.loader { display:none }</style>
-<link rel="stylesheet" href="style.css?v=a55c037f">
+<link rel="stylesheet" href="style.css?v=a596bd03">
 <script>
   // Opt in before first paint. A missing or slow app.js must never trap visitors.
   if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -18,7 +18,8 @@
     setTimeout(() => document.documentElement.classList.remove('loading'), 3500);
   }
 </script>
-<script defer src="app.js?v=c4d06807"></script>
+<script defer src="app.js?v=ff11c94a"></script>
+<script defer src="orbit.js?v=85b0ea5b"></script>
 </head>
 <body>
 <div class="loader" role="status">
@@ -33,7 +34,7 @@
 <header><div class="wrap bar">
 <a href="#home" aria-label="Tejas Bargat home"><img width="54" height="30" src="assets/tb.svg" alt=""></a>
 <button aria-controls="nav" aria-label="Toggle navigation" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"><path d="M2 7h20"/><path d="M2 17h20"/></svg></button>
-<nav id="nav" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a></nav>
+<nav id="nav" aria-label="Main"><a href="#home" aria-current="location">Home</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#chat" hidden>AI chat</a></nav>
 <a href="#contact" class="btn outline">Contact <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 
 </div></header>
@@ -47,6 +48,23 @@
     <img src="assets/astronaut.png" width="1536" height="1024" alt="" fetchpriority="high">
     <div class="glint"></div>
   </div>
+  <svg class="trajectory" viewBox="0 0 640 160" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="trail">
+        <stop stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".65" stop-color="#fff" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#e5ff24" stop-opacity=".04"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 142Q262 125 602 17" stroke="url(#trail)" stroke-width="1"/>
+    <path d="M0 142Q262 125 602 17" pathLength="1" class="flight" stroke="#efffa1" stroke-linecap="round" stroke-width="2"/>
+    <g fill="white">
+      <circle cx="82" cy="100" r="1.3"/><circle cx="159" cy="136" r="1"/>
+      <circle cx="490" cy="118" r=".9"/><circle cx="375" cy="37" r="1.2"/>
+      <circle cx="580" cy="92" r="1.3"/><circle cx="252" cy="76" r=".8"/>
+      <circle cx="294" cy="98" r="2"/><circle cx="400" cy="76" r="2"/>
+    </g>
+  </svg>
 </div>
 <div class="label">Portfolio</div>
 <div class="lights" aria-hidden="true"></div>
@@ -54,7 +72,14 @@
 <h1>Tejas <span>Bargat</span></h1>
 <div class="focus">Second-year ECE student</div>
 <p>I build embedded systems and IoT devices, and explore how AI and machine learning can turn sensor data into decisions.</p>
-<a class="btn primary" href="#projects">View my work <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+<div class="hero-actions">
+  <a class="btn primary" href="#projects">View my work <svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></a>
+  <a class="btn ask" href="#chat" hidden>
+    <svg aria-hidden="true" width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle cx="14" cy="14" r="8.7"/><ellipse cx="14" cy="14" rx="14" ry="4.5" transform="rotate(-32 14 14)"/><circle cx="23" cy="5" r="2" fill="currentColor"/>
+    </svg>Ask Orbit
+  </a>
+</div>
 </div>
 <div class="rail">
 <a aria-label="GitHub" title="GitHub" href="https://github.com/tejasbargat16-ux"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-3.8 23.39c.6.11.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.49 5.93.44.38.82 1.1.82 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 0"/></svg></a>
@@ -115,6 +140,35 @@
   </div>
 </div>
 </div></section>
+<section id="chat" aria-labelledby="orbit-title" hidden>
+  <div class="wrap chat-layout">
+    <div class="orbit-art">
+      <canvas id="signal" width="840" height="570" aria-hidden="true"></canvas>
+      <h2 id="orbit-title">Ask <span>Orbit</span></h2>
+      <p>Tejas’s AI portfolio guide</p>
+    </div>
+    <div class="conversation">
+      <div class="chat-bar">
+        <strong>Orbit</strong>
+        <button id="clear-chat" type="button" disabled>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>
+          New chat
+        </button>
+      </div>
+      <div class="thread" role="log" aria-label="Chat with Orbit" tabindex="0" aria-live="polite" aria-relevant="additions">
+        <div class="message">Hi, I’m Orbit. Ask me about Tejas’s projects, skills or internship interests.</div>
+      </div>
+      <div class="prompts" role="group" aria-label="Suggested questions"></div>
+      <form id="ask" autocomplete="off">
+        <input id="question" type="text" placeholder="Ask about Tejas…" aria-label="Ask about Tejas" maxlength="400" enterkeyhint="send" required>
+        <button type="submit" aria-label="Send question" disabled>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4M5 11l7-7 7 7"/></svg>
+        </button>
+      </form>
+      <p class="privacy">Answers come from this portfolio. Chats stay on your device.</p>
+    </div>
+  </div>
+</section>
 <section id="contact"><div class="wrap"><h2>Let’s connect<span>.</span></h2>
 <p>I’m open to internships and collaborations in embedded systems, IoT and applied AI.</p>
 <p>Email <a href="mailto:tejasbargat16@gmail.com"><span><u>tejasbargat16@gmail.com</u></span></a> or follow my updates on <a href="https://www.instagram.com/_tejas_bargat_01_/"><span><u>Instagram</u></span></a>.</p>
